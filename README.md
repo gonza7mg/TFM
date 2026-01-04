@@ -13,5 +13,5 @@
 - Provinciales: `1efe6d64-72a8-4f45-a36c-691054f3e277`
 - Trimestrales: `5da45f2f-e596-4940-b682-eab18e85288a`
 - Infraestructuras: `baab2a5e-cc52-4704-a799-a28b19223a3b`
-
+  
 Los CSV se guardarán en `data/raw/` y su versión limpia mínima en `data/clean/`.
