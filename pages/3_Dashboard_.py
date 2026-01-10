@@ -223,10 +223,10 @@ if anual_merc_raw.empty and anual_merc_merged.empty:
     st.stop()
 
 # =====================================================================
-# 1. Evolución de ingresos por operador y mercado (USANDO RAW)
+# 1. Evolución de ingresos por operador y mercado 
 # =====================================================================
 
-st.header("1. Evolución de ingresos por operador y mercado (datos RAW)")
+st.header("1. Evolución de ingresos por operador y mercado ")
 
 df_ing = anual_merc_raw.copy() if not anual_merc_raw.empty else anual_merc_merged.copy()
 
@@ -742,10 +742,10 @@ else:
             )
 
 # =====================================================================
-# 4. Visión táctica mensual y trimestral por servicio (USANDO RAW)
+# 4. Visión táctica mensual y trimestral por servicio 
 # =====================================================================
 
-st.header("4. Visión táctica mensual y trimestral por servicio (datos RAW)")
+st.header("4. Visión táctica mensual y trimestral por servicio ")
 
 tab_mensual, tab_trimestral = st.tabs(["Mensual (táctica)", "Trimestral (estructura)"])
 
