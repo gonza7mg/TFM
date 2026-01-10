@@ -328,7 +328,7 @@ else:
             "ingresos_plot": "Ingresos (M€)",
             "operador": "Operador",
         },
-        title="Evolución de ingresos por operador (M€) – datos RAW",
+        title="Evolución de ingresos por operador (M€)",
     )
     fig_ev.update_traces(mode="lines", line=dict(width=3))
     fig_ev.update_layout(legend_title_text="Operador")
@@ -749,12 +749,12 @@ st.header("4. Visión táctica mensual y trimestral por servicio ")
 
 tab_mensual, tab_trimestral = st.tabs(["Mensual (táctica)", "Trimestral (estructura)"])
 
-# ----------------- 4.1 MENSUAL – visión táctica (RAW) -----------------
+# ----------------- 4.1 MENSUAL – visión táctica  -----------------
 with tab_mensual:
-    st.subheader("4.1 Evolución mensual por servicio y operador (datos raw CNMC)")
+    st.subheader("4.1 Evolución mensual por servicio y operador ")
 
     if mensual_raw.empty:
-        st.warning("No se ha podido cargar el dataset mensual RAW (data/raw/mensual.csv).")
+        st.warning("No se ha podido cargar el dataset mensual ).")
     else:
         df_m = mensual_raw.copy()
 
@@ -793,7 +793,7 @@ with tab_mensual:
                 col1, col2 = st.columns([2, 1])
                 with col1:
                     servicio_m_sel = st.selectbox(
-                        "Servicio principal para visión táctica (RAW)",
+                        "Servicio principal para visión táctica ",
                         ["(todos)"] + servicios_m,
                         index=0,
                         key="mens_servicio_sel_raw",
@@ -809,7 +809,7 @@ with tab_mensual:
                 )
 
                 if servicio_m_sel == "(todos)":
-                    st.markdown("**Evolución mensual por servicio (visión global del mercado – RAW)**")
+                    st.markdown("**Evolución mensual por servicio (visión global del mercado)**")
                     fig_m_all = px.line(
                         df_m_srv,
                         x="fecha",
@@ -821,12 +821,12 @@ with tab_mensual:
                             "servicio": "Servicio",
                             indicador_m: indicador_m.replace("_", " ").title(),
                         },
-                        title=f"Evolución mensual del mercado por servicio – {indicador_m.replace('_',' ').title()} (raw)",
+                        title=f"Evolución mensual del mercado por servicio – {indicador_m.replace('_',' ').title()} ",
                     )
                     fig_m_all.update_traces(mode="lines", line=dict(width=3))
                     st.plotly_chart(fig_m_all, use_container_width=True)
 
-                    st.markdown("**Servicios con mayor crecimiento en los últimos 12 meses (RAW)**")
+                    st.markdown("**Servicios con mayor crecimiento en los últimos 12 meses **")
                     last_dates = sorted(df_m_srv["fecha"].unique())[-12:]
                     df_last12 = df_m_srv[df_m_srv["fecha"].isin(last_dates)].copy()
                     resumen_12m = (
@@ -848,7 +848,7 @@ with tab_mensual:
                             "servicio": "Servicio",
                             "var_%": "Crecimiento % últimos 12 meses",
                         },
-                        title="Ranking de servicios por crecimiento % en los últimos 12 meses (RAW)",
+                        title="Ranking de servicios por crecimiento % en los últimos 12 meses ",
                     )
                     fig_rank.update_xaxes(tickangle=45)
                     st.plotly_chart(fig_rank, use_container_width=True)
@@ -856,7 +856,7 @@ with tab_mensual:
 
                 else:
                     st.markdown(
-                        f"**Evolución mensual del servicio {servicio_m_sel} por operador (RAW)**"
+                        f"**Evolución mensual del servicio {servicio_m_sel} por operador **"
                     )
                     df_m_serv = df_m[df_m["servicio"] == servicio_m_sel].copy()
                     if "operador" not in df_m_serv.columns or df_m_serv["operador"].isna().all():
@@ -905,7 +905,7 @@ with tab_mensual:
                         fig_m_serv.update_traces(mode="lines", line=dict(width=3))
                         st.plotly_chart(fig_m_serv, use_container_width=True)
 
-                        st.markdown("**Últimos 12 meses por operador (detalle – RAW)**")
+                        st.markdown("**Últimos 12 meses por operador **")
                         last_dates_serv = sorted(df_m_serv_agg["fecha"].unique())[-12:]
                         df_last12_serv = df_m_serv_agg[df_m_serv_agg["fecha"].isin(last_dates_serv)].copy()
                         st.dataframe(
@@ -918,7 +918,7 @@ with tab_mensual:
                             use_container_width=True,
                         )
 
-                st.markdown("**Visión táctica del último mes (mercado total – RAW)**")
+                st.markdown("**Visión táctica del último mes (mercado total – )**")
                 df_total = (
                     df_m.groupby("fecha", as_index=False)[indicador_m]
                     .sum()
@@ -952,9 +952,9 @@ with tab_mensual:
                         )
 
 
-# ----------------- 4.2 TRIMESTRAL – visión estructural (RAW) -----------------
+# ----------------- 4.2 TRIMESTRAL – visión estructural -----------------
 with tab_trimestral:
-    st.subheader("4.2 Evolución trimestral de ingresos por servicio (datos raw CNMC)")
+    st.subheader("4.2 Evolución trimestral de ingresos por servicio ")
 
     if trimestral_raw.empty:
         st.warning("No se ha podido cargar el dataset trimestrales RAW (data/raw/trimestrales.csv).")
@@ -980,14 +980,14 @@ with tab_trimestral:
                         "trimestre": "Trimestre",
                         "ingresos": "Ingresos (M€)",
                     },
-                    title="Ingresos trimestrales – mercado total (raw)",
+                    title="Ingresos trimestrales – mercado total ",
                 )
                 fig_t.update_traces(mode="lines", line=dict(width=3))
                 st.plotly_chart(fig_t, use_container_width=True)
 
                 df_t_agg["var_abs"] = df_t_agg["ingresos"].diff()
                 df_t_agg["var_%"] = df_t_agg["ingresos"].pct_change() * 100
-                st.markdown("**Últimos 8 trimestres (detalle – RAW)**")
+                st.markdown("**Últimos 8 trimestres (detalle – **")
                 st.dataframe(
                     df_t_agg.tail(8).set_index("trimestre"),
                     use_container_width=True,
@@ -1010,7 +1010,7 @@ with tab_trimestral:
                         "ingresos": "Ingresos (M€)",
                         "servicio": "Servicio",
                     },
-                    title="Ingresos trimestrales por servicio (raw)",
+                    title="Ingresos trimestrales por servicio ",
                 )
                 fig_t.update_traces(mode="lines", line=dict(width=3))
                 st.plotly_chart(fig_t, use_container_width=True)
@@ -1022,13 +1022,13 @@ with tab_trimestral:
                     df_t_agg.groupby("servicio")["ingresos"].pct_change() * 100
                 )
 
-                st.markdown("**Últimos 8 trimestres por servicio (detalle – RAW)**")
+                st.markdown("**Últimos 8 trimestres por servicio (detalle – )**")
                 st.dataframe(
                     df_t_agg.tail(8).set_index("trimestre"),
                     use_container_width=True,
                 )
 
-                st.markdown("**Crecimiento interanual (YoY) en el último trimestre disponible (RAW)**")
+                st.markdown("**Crecimiento interanual (YoY) en el último trimestre disponible **")
                 df_t_agg["anio_trim"] = df_t_agg["trimestre"].astype(str).str.extract(r"^(\d{4})")[0]
                 df_t_agg["n_trim"] = df_t_agg["trimestre"].astype(str).str.extract(r"T(\d)")[0]
                 if df_t_agg["anio_trim"].notna().all() and df_t_agg["n_trim"].notna().all():
@@ -1069,7 +1069,7 @@ with tab_trimestral:
                                 "servicio": "Servicio",
                                 "var_%": "Crecimiento interanual (%)",
                             },
-                            title=f"Crecimiento interanual por servicio – T{last_quarter} {last_year} (raw)",
+                            title=f"Crecimiento interanual por servicio – T{last_quarter} {last_year} ",
                         )
                         fig_yoy.update_xaxes(tickangle=45)
                         st.plotly_chart(fig_yoy, use_container_width=True)
